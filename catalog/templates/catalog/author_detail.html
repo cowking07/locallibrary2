@@ -1,0 +1,25 @@
+{% extends "catalog/base.html" %}
+{% block content %}
+    <h1>Name: {{ author.first_name }} {{ author.last_name }}</h1>
+
+    <div>
+    {% if author.author_image %}
+        <img class="lrgImg" src="{{ author.author_image.url }}">
+    {% endif %}
+    </div>
+    <p style="text-indent: 50px;">Date of Birth: {{ author.date_of_birth }}</p>
+    <p style="text-indent: 50px;">Date of Death: {{ author.date_of_death }}</p>
+    <h2>Books</h2>
+    {% if author.book_set.all %}
+        <ul>
+            <!--This goes through the books linked to the author-->
+            {% for book in author.book_set.all %}
+                <li>
+                    <a href="{{ book.get_absolute_url }}">{{ book.title }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No Books Available</p>
+    {% endif %}
+{% endblock %}

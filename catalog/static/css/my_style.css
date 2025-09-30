@@ -1,0 +1,21 @@
+/*************************************
+HEADING
+**************************************/
+h1  {
+ font-family: 'Changa One', sans-serif;
+ margin: 10px 0;
+ font-size: 1.75em;
+ font-weight: normal;
+ line-height: 0.5;
+ text-align: left;
+ color:    #0000FF;
+ }
+.lrgImg {
+    max-height: 300px;
+    width: auto;
+}
+#backButton {
+    position: relative;
+    left: 90px;
+    width: 75px;
+}
